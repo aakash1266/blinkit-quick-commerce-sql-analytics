@@ -14,7 +14,7 @@ join order_items oi on oi.product_id = p.product_id
 GROUP by p.category
 ORDER by total_revenue desc;
 
-WITH rank as(
+WITH revenue as(
 select
 p.category,p.product_name,
 SUM(oi.quantity )as unit_sold,
