@@ -1,0 +1,36 @@
+
+CREATE VIEW v_clean_orders AS
+SELECT 
+    order_id,
+    customer_id,
+    order_date,
+    promised_deliver AS promised_delivery,
+    actual_delivery,
+    delivery_status,
+    order_total,
+    payment_method,
+    delivery_partner,
+    store_id,
+    
+    ROUND((JULIANDAY(actual_delivery) - JULIANDAY(promised_deliver)) * 1440, 2) AS delivery_variance_mins,
+    
+   
+    CASE 
+        WHEN JULIANDAY(actual_delivery) > JULIANDAY(promised_deliver) 
+        THEN ROUND((JULIANDAY(actual_delivery) - JULIANDAY(promised_deliver)) * 1440, 2)
+        ELSE 0 
+    END AS delay_minutes
+FROM orders;
+
+SELECT * FROM v_clean_orders;
+
+
+
+
+
+
+
+
+
+
+
