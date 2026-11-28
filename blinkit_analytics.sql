@@ -23,7 +23,7 @@ from products p
 join order_items oi on oi.product_id = p.product_id
 group by p.category,p.product_name)
 select product_name, category, ranking,unit_sold
-from rank
+from revenue
 where ranking<=2
 order by category,ranking;
 
