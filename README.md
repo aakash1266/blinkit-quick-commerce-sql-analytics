@@ -14,7 +14,7 @@ Quick-commerce platforms operate on tight delivery windows and thin product marg
 
 ### 2. Database Schema (ERD)
 ![Database ERD](assets/erd_diagram.jpg)
-![1_delivery rating result](assets/delivery_rating_results.jpg)
+![1_delivery rating result](assets/delivery_rating_result.jpg)
 ![2_Damaged stock results](assets/damaged_stock_loss.jpg)
 ![3_channel roas](assets/channel_roas.jpg)
 
