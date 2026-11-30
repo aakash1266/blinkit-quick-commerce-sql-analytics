@@ -9,7 +9,6 @@ Quick-commerce platforms operate on tight delivery windows and thin product marg
 1. **Delivery & Sentiment:** What are the primary causes of late deliveries, and how severely do delays hurt customer ratings?
 2. **Products & Inventory:** Which product categories generate the most revenue, and how much money is lost to damaged stock?
 3. **Marketing Efficiency:** Which acquisition channels deliver the highest Return on Ad Spend (ROAS)?
-4. **Customer Retention:** How do order frequency, lifetime spend, and inactivity compare across customer segments?
 
 ---
 
