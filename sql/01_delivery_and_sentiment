@@ -1,0 +1,43 @@
+
+SELECT 
+    c.customer_id,
+    c.customer_segment,
+    COALESCE(MAX(o.order_date), 'No Orders') AS last_order_date,
+    CAST(
+        JULIANDAY((SELECT MAX(order_date) FROM orders)) - 
+        JULIANDAY(COALESCE(MAX(o.order_date), c.registration_date)) 
+    AS INTEGER) AS days_since_last_activity,
+    COUNT(o.order_id) AS total_orders,
+    ROUND(COALESCE(SUM(o.order_total), 0), 2) AS total_spend,
+    ROUND(COALESCE(AVG(o.order_total), 0), 2) AS average_order_value
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.customer_segment
+ORDER BY total_orders DESC, c.registration_date DESC;
+
+select delivery_status,count(delivery_status) as total_deliveries
+from delivery_performance 
+group by delivery_status 
+order by count(delivery_status) DESC;
+
+select reasons_if_delay,count(*) as total_delays, ROUND(AVG(delivery_time_mi),2) as average_delivery_time
+from delivery_performance
+where delivery_status <> 'On Time'
+group by reasons_if_delay
+order by total_delays desc ;
+
+select delivery_performance.delivery_status,delivery_performance.reasons_if_delay , count(customer_feedback.feedback_id) as total_reviews,ROUND(AVG(customer_feedback.rating),2) as average_rating
+from delivery_performance
+join customer_feedback on customer_feedback.order_id=delivery_performance.order_id
+GROUP by delivery_performance.delivery_status,delivery_performance.reasons_if_delay
+order by delivery_performance.delivery_status, total_reviews desc;
+
+
+
+
+
+
+
+
+
+
